@@ -1,3 +1,0 @@
-exports.reviewController(req,res){
-    
-}
