@@ -30,7 +30,7 @@ async function addReview(req, res) {
 
     // Verify hotel exists in Spring Boot
     const hotelResponse = await axios.get(
-      `http://localhost:8080/api/hotels/${hotelId}`
+      `http://localhost:8081/api/hotels/${hotelId}`
     );
 
     if (!hotelResponse.data) {
@@ -54,11 +54,13 @@ async function addReview(req, res) {
 // Create Review
 exports.createReview = async (req, res) => {
     try {
+        console.log(req.body);
+
         const result = await reviewService.createReview(req.body);
 
         res.status(201).json({
             message: "Review created successfully",
-            data: result
+            reviewId: result.insertId
         });
     } catch (err) {
         res.status(500).json({ error: err.message });

@@ -2,13 +2,17 @@ const db = require("../config/db");
 
 // Create Review
 exports.createReview = (data) => {
+    if (!data) {
+        throw new Error("Request body is missing");
+    }
+
     const { user_id, booking_id, hotel_id, rating, comment } = data;
 
     return new Promise((resolve, reject) => {
         const sql = `
         INSERT INTO reviews
-(user_id, booking_id, hotel_id, rating, comment)
-VALUES (?, ?, ?, ?, ?)`;
+        (user_id, booking_id, hotel_id, rating, comment)
+        VALUES (?, ?, ?, ?, ?)`;
 
         db.query(
             sql,
