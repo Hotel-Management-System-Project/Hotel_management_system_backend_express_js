@@ -1,11 +1,10 @@
 const express = require("express");
-
 const app = express();
 
-app.use(express.json());
+app.use(express.json()); // must be before routes
+app.use(express.urlencoded({ extended: true }));
 
-const reviewRouter = require("./routes/reviewRoutes");
-
+const reviewRouter = require("./routes/routes");
 app.use("/review", reviewRouter);
 
 app.listen(4000, () => {
