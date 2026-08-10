@@ -13,7 +13,7 @@ function ratingFrom(value) {
 exports.initialize = () => reviewService.initialize();
 
 exports.createReview = async (req, res) => {
-    const userId = positiveInteger(req.body?.user_id ?? req.body?.userId);
+    const userId = positiveInteger(req.user?.userId);
     const bookingId = positiveInteger(req.body?.booking_id ?? req.body?.bookingId);
     const hotelId = positiveInteger(req.body?.hotel_id ?? req.body?.hotelId);
     const rating = ratingFrom(req.body?.rating);
@@ -21,7 +21,7 @@ exports.createReview = async (req, res) => {
 
     if (!userId || !bookingId || !hotelId || !rating || comment.length < 3) {
         return res.status(400).json({
-            message: "A valid user, completed booking, hotel, 1-5 rating, and comment are required."
+            message: "A valid completed booking, hotel, 1-5 rating, and comment are required."
         });
     }
 
